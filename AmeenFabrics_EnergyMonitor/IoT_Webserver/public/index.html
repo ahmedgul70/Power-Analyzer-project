@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AMEEN FABRICS</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+
+    <style>
+        body {
+            background-color: #f4f4f4;
+            margin: 0 auto;
+            padding: 0;
+            height: 100%;
+        }
+
+        .header,
+        .footer {
+            background-color: steelblue;
+            color: white;
+            border-radius: 10px;
+            border: 1px solid black;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 30px;
+            padding: 20px 10px;
+            position: relative;
+            /* font-size: 16px; */
+            /* margin: 0 auto; */
+            /* width: 90%; */
+        }
+
+        .footer {
+            padding: 10px;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 5px;
+        }
+
+        .card {
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .category {
+            color: navy;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        /* .logo {
+            position: absolute;
+            top: 50%;
+            left: 20%;
+            transform: translateY(-50%);
+            height: 50px;
+        } */
+
+        .datetime {
+            font-size: 1.1em;
+            color: black;
+            position: absolute;
+            top: 50%;
+            right: 140px;
+            transform: translateY(-50%);
+        }
+
+        .led-indicator {
+            position: absolute;
+            top: 50%;
+            right: 60px;
+            transform: translateY(-50%);
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background-color: red;
+        }
+
+        @media (max-width: 1024px) {
+            .header {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                border: none;
+            }
+
+            /* .logo {
+                display: none;
+            } */
+
+            .datetime,
+            .led-indicator {
+                position: static;
+                transform: none;
+                margin-top: 10px;
+            }
+        }
+    </style>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.8.1/firebase-database.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyAdWZEcAuEuL4keSLDc5eg92wKC6sFDvRE",
+            authDomain: "energyanalyzeriot.firebaseapp.com",
+            databaseURL: "https://energyanalyzeriot-default-rtdb.firebaseio.com",
+            projectId: "energyanalyzeriot",
+            storageBucket: "energyanalyzeriot.firebasestorage.app",
+            messagingSenderId: "807324008738",
+            appId: "1:807324008738:web:e65f183d8db2e3d1e2e57b"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+    </script>
+</head>
+
+<body>
+    <div class="header">
+        <!-- <img src="download.png" class="logo" onclick="reconnectMQTT()" /> -->
+        <h3>IoT based Power Monitoring Dashboard</h3>
+        <div class="datetime" id="datetime"></div>
+        <div class="led-indicator" id="ledIndicator"></div>
+    </div>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card shadow p-3 bg-white">
+                    <h5>AVG. POWER FACTOR (PF)</h5>
+                    <h3 id="PFTval">--</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow p-3 bg-white">
+                    <h5>Total Power (kW)</h5>
+                    <h3 id="activePowerVal">--</h3>
+                </div>
+            </div>
+            <div class="col-md-4" onclick="openSettings()">
+                <div class="card shadow p-3 bg-white">
+                    <h5>Total Energy Units (KWh)</h5>
+                    <h3 id="importval">--</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase Cards Template -->
+        <div class="card shadow p-3 bg-white">
+            <h5 class="category">PHASE A Ratings</h5>
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card shadow p-3 bg-white">
+                        <h5>VOLTAGE (V)</h5>
+                        <h3 id="voltage12">--</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow p-3 bg-white">
+                        <h5>CURRENT (A)</h5>
+                        <h3 id="current1">--</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow p-3 bg-white">
+                        <h5>POWER FACTOR (PF)</h5>
+                        <h3 id="PF1val">--</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow p-3 bg-white">
+            <h5 class="category">PHASE B Ratings</h5>
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card shadow p-3 bg-white">
+                        <h5>VOLTAGE (V)</h5>
+                        <h3 id="voltage23">--</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow p-3 bg-white">
+                        <h5>CURRENT (A)</h5>
+                        <h3 id="current2">--</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow p-3 bg-white">
+                        <h5>POWER FACTOR (PF)</h5>
+                        <h3 id="PF2val">--</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow p-3 bg-white">
+            <h5 class="category">PHASE C Ratings</h5>
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card shadow p-3 bg-white">
+                        <h5>VOLTAGE (V)</h5>
+                        <h3 id="voltage31">--</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow p-3 bg-white">
+                        <h5>CURRENT (A)</h5>
+                        <h3 id="current3">--</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow p-3 bg-white">
+                        <h5>POWER FACTOR (PF)</h5>
+                        <h3 id="PF3val">--</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow p-3 bg-white">
+            <h5 class="category">OTHER PARAMETERS</h5>
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card shadow p-3 bg-white">
+                        <h5>Frequency (Hz)</h5>
+                        <h3 id="Freq">--</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow p-3 bg-white">
+                        <h5>IMPORT (KWh)</h5>
+                        <h3 id="importval2">--</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow p-3 bg-white">
+                        <h5>EXPORT (KWh)</h5>
+                        <h3 id="exportval">--</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer mt-4">
+        &copy; 2025 Designed by E.C.C Controls & Automation. All rights reserved.
+    </footer>
+
+    <script>
+        function openSettings() {
+            window.open('settings.html', '_blank');
+        }
+
+        function updateDateTime() {
+            const now = new Date();
+            document.getElementById('datetime').innerText =
+                now.toLocaleDateString() + ' ' + now.toLocaleTimeString();
+        }
+
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+    </script>
+    
+    <!-- Load additional JS logic -->
+    <script src="app.js"></script>
+</body>
+
+</html>

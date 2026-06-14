@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMEEN FABRICS</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <!-- <style>
+        body {
+            background-color: #f4f4f4;
+        }
+
+        .footer {
+            background-color: steelblue;
+            margin-top: 20px;
+            color: white;
+            display: flex;
+            justify-content: center;
+            padding: 10px;
+            align-items: center;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            position: relative;
+        }
+
+
+        .card {
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .category {
+            color: navy;
+            padding: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        @media (min-width: 768px) {
+            .header {
+                width: 90%;
+                margin: 0 auto;
+                background-color: steelblue;
+                color: white;
+                padding: 20px 10px;
+                margin-bottom: 30px;
+                text-align: center;
+                position: relative;
+                border-radius: 10px;
+            }
+
+            .header img.logo {
+                position: absolute;
+                top: 50%;
+                left: 20%;
+                transform: translateY(-50%);
+                height: 50px;
+            }
+
+            .datetime {
+                font-size: 18px;
+                color: black;
+                position: absolute;
+                top: 50%;
+                right: 80px;
+                transform: translateY(-50%);
+                font-size: 1.1em;
+            }
+
+            .led-indicator {
+                position: absolute;
+                top: 50%;
+                right: 40px;
+                transform: translateY(-50%);
+                width: 25px;
+                height: 25px;
+                border-radius: 50%;
+                background-color: red;
+            }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .header {
+                background-color: steelblue;
+                color: white;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 10px;
+                border-radius: 10px;
+            }
+
+            .header img.logo {
+                display: none;
+            }
+
+            .header h3 {
+                text-align: center;
+            }
+
+            .datetime {
+                display: flex;
+                font-size: 20px;
+                color: black;
+                font-size: 1.1em;
+            }
+
+            .led-indicator {
+                width: 25px;
+                height: 25px;
+                background-color: red;
+                border-radius: 50%;
+                margin-top: 10px;
+            }
+        }
+    </style> -->
+
+    <style>
+        body {
+            background-color: #f4f4f4;
+            margin: 0 auto;
+            padding: 0;
+            height: 100%;
+        }
+
+        .header,
+        .footer {
+            background-color: steelblue;
+            color: white;
+            border-radius: 10px;
+            border: 1px solid black;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 30px;
+            padding: 20px 10px;
+            position: relative;
+            /* font-size: 16px; */
+            /* margin: 0 auto; */
+            /* width: 90%; */
+        }
+
+        .footer {
+            padding: 10px;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 5px;
+        }
+
+        .card {
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .category {
+            color: navy;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        /* .logo {
+            position: absolute;
+            top: 50%;
+            left: 20%;
+            transform: translateY(-50%);
+            height: 50px;
+        } */
+
+        .datetime {
+            font-size: 1.1em;
+            color: black;
+            position: absolute;
+            top: 50%;
+            right: 140px;
+            transform: translateY(-50%);
+        }
+
+        .led-indicator {
+            position: absolute;
+            top: 50%;
+            right: 60px;
+            transform: translateY(-50%);
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background-color: red;
+        }
+
+        @media (max-width: 1024px) {
+            .header {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                border: none;
+            }
+
+            /* .logo {
+                display: none;
+            } */
+
+            .datetime,
+            .led-indicator {
+                position: static;
+                transform: none;
+                margin-top: 10px;
+            }
+        }
+    </style>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.8.1/firebase-database.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyAdWZEcAuEuL4keSLDc5eg92wKC6sFDvRE",
+            authDomain: "energyanalyzeriot.firebaseapp.com",
+            databaseURL: "https://energyanalyzeriot-default-rtdb.firebaseio.com",
+            projectId: "energyanalyzeriot",
+            storageBucket: "energyanalyzeriot.firebasestorage.app",
+            messagingSenderId: "807324008738",
+            appId: "1:807324008738:web:e65f183d8db2e3d1e2e57b"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+    </script>
+</head>
+
+<body>
+    <div class="header">
+        <!-- <img src="download.png" class="logo"> -->
+        <h3>IoT based Power Monitoring Dashboard</h3>
+        <div class="datetime" id="datetime"></div>
+        <div class="led-indicator" id="ledIndicator"></div>
+    </div>
+
+    <div class="container mt-4">
+
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card shadow p-3 mb-4 bg-white">
+                    <h5>AVG. POWER FACTOR (PF)</h5>
+                    <h3 id="PFTval">--</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow p-3 mb-4 bg-white">
+                    <h5>Total Power (kW)</h5>
+                    <h3 id="activePowerVal">--</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow p-3 mb-4 bg-white">
+                    <h5>Total Energy Units (KWh)</h5>
+                    <h3 id="importval">--</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow p-3 bg-white">
+            <h5 class="category">SETTINGS </h5>
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card shadow p-3 mb-4 bg-white">
+                        <h5>START DATE</h5><br>
+                        <select id="dateDropdownStart"></select>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow p-3 mb-4 bg-white">
+                        <h5>END DATE</h5><br>
+                        <select id="dateDropdownEnd"></select>
+                    </div>
+                </div>
+                <div class="col-md-4" onclick="sendToFB()">
+                    <div class="card shadow p-3 mb-4 bg-white">
+                        <h5>Energy Units (KWh)</h5>
+                        <h3 id="units">--</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- <div class="card shadow p-3 bg-white">
+            <h5 class="category">MONTH-WISE ENERGY UNITS LOG </h5>
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card shadow p-3 mb-4 bg-white">
+                        <h5>JANUARY</h5>
+                        <h3 id="jan">--</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow p-3 mb-4 bg-white">
+                        <h5>FEBRUARY</h5>
+                        <h3 id="feb">--</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow p-3 mb-4 bg-white">
+                        <h5>MARCH</h5>
+                        <h3 id="march">--</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card shadow p-3 mb-4 bg-white">
+                        <h5>APRIL</h5>
+                        <h3 id="april">--</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow p-3 mb-4 bg-white">
+                        <h5>MAY</h5>
+                        <h3 id="may">--</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow p-3 mb-4 bg-white">
+                        <h5>JUNE</h5>
+                        <h3 id="june">--</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card shadow p-3 mb-4 bg-white">
+                        <h5>JULY</h5>
+                        <h3 id="july">--</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow p-3 mb-4 bg-white">
+                        <h5>AUGUST</h5>
+                        <h3 id="aug">--</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow p-3 mb-4 bg-white">
+                        <h5>SEPTEMBER</h5>
+                        <h3 id="sept">--</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card shadow p-3 mb-4 bg-white">
+                        <h5>OCTOBER</h5>
+                        <h3 id="oct">--</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow p-3 mb-4 bg-white">
+                        <h5>NOVEMBER</h5>
+                        <h3 id="nov">--</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow p-3 mb-4 bg-white">
+                        <h5>DECEMBER</h5>
+                        <h3 id="dec">--</h3>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+
+    </div>
+
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const datetimeString = now.toLocaleDateString() + ' ' + now.toLocaleTimeString();
+            document.getElementById('datetime').innerText = datetimeString;
+        }
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+
+
+        function populateDateStart() {
+            const dropdown = document.getElementById("dateDropdownStart");
+            dropdown.innerHTML = "";
+
+            const today = new Date();
+            const year = today.getFullYear();
+            const startDate = new Date(year, 0, 1); // January 1st
+
+            let currentDate = startDate;
+            while (currentDate <= today) {
+                const option = document.createElement("option");
+                const dd = String(currentDate.getDate()).padStart(2, '0');
+                const mm = String(currentDate.getMonth() + 1).padStart(2, '0');
+                const yyyy = currentDate.getFullYear();
+                const displayDate = `${dd}-${mm}-${yyyy}`;
+                // const mqttDate = `${yyyy}-${mm}-${dd}`;
+
+                option.value = displayDate; //
+                option.textContent = displayDate; // Show in dropdown as DD-MM-YYYY
+                dropdown.appendChild(option);
+                currentDate.setDate(currentDate.getDate() + 1);
+            }
+        }
+
+        function populateDateEnd() {
+            const dropdown = document.getElementById("dateDropdownEnd");
+            dropdown.innerHTML = "";
+
+            const today = new Date();
+            const year = today.getFullYear();
+            const startDate = new Date(year, 0, 1); // January 1st
+
+            let currentDate = startDate;
+            while (currentDate <= today) {
+                const option = document.createElement("option");
+                const dd = String(currentDate.getDate()).padStart(2, '0');
+                const mm = String(currentDate.getMonth() + 1).padStart(2, '0');
+                const yyyy = currentDate.getFullYear();
+                const displayDate = `${dd}-${mm}-${yyyy}`;
+                // const mqttDate = `${yyyy}-${mm}-${dd}`;
+
+                option.value = displayDate; //
+                option.textContent = displayDate; // Show in dropdown as DD-MM-YYYY
+                dropdown.appendChild(option);
+                currentDate.setDate(currentDate.getDate() + 1);
+            }
+        }
+
+        // function sendToFB() {
+        //     if (client.connected) {
+        //         const selectedDate1 = document.getElementById("dateDropdownStart").value;
+        //         // console.log("📤 Sending:", selectedDate);
+        //         const selectedDate2 = document.getElementById("dateDropdownEnd").value;
+
+        //         client.publish('RES24v1/DPMC250/StartDate', selectedDate1.toString(), { qos: 1 });
+        //         client.publish('RES24v1/DPMC250/EndDate', selectedDate2.toString(), { qos: 1 });
+        //         client.publish('RES24v1/DPMC250/RequestFlag', "1", { qos: 1 });
+        //         console.log("📤 Dates Published!");
+        //     } else {
+        //         console.warn("❌ Not connected to MQTT. Trying to reconnect...");
+        //         reconnectMQTT();
+        //     }
+        // }
+
+
+        populateDateEnd();
+        populateDateStart();
+    </script>
+    <!-- Load additional JS logic -->
+    <script src="app.js"></script>
+
+</body>
+
+</html>
